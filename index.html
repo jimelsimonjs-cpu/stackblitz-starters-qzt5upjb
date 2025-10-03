@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Budget Flow</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Budget Flow</h1>
+    <div class="month-row">
+      <button id="prevMonth">◀</button>
+      <div id="monthLabel"></div>
+      <button id="nextMonth">▶</button>
+      <button id="copyStructure">Copy Structure From Previous</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Summary cards -->
+    <section class="cards">
+      <div class="card"><div class="label">Total Income</div><div id="totalIncome" class="big">$0</div></div>
+      <div class="card"><div class="label">Total Expenses</div><div id="totalExpenses" class="big">$0</div></div>
+      <div class="card"><div class="label">Leftover</div><div id="leftover" class="big">$0</div></div>
+    </section>
+
+    <!-- 1) Bank Accounts -->
+    <section class="panel">
+      <h2>Bank Accounts — rolling balances (auto)</h2>
+      <form id="acctForm" class="row">
+        <input id="acctName" placeholder="Account name (e.g., Checking)" required>
+        <input id="acctStart" type="number" step="0.01" placeholder="Starting" value="0">
+        <button>Add Account</button>
+      </form>
+      <table class="grid">
+        <thead>
+          <tr>
+            <th>Account</th><th>Starting</th><th>Deposits</th><th>Withdrawals</th><th>Ending</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="acctBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 2) Debt Balances -->
+    <section class="panel">
+      <h2>Debt Balances — rolling</h2>
+      <form id="debtForm" class="row">
+        <input id="debtName" placeholder="Debt name (e.g., Capital One)" required>
+        <input id="debtStart" type="number" step="0.01" placeholder="Starting" value="0">
+        <button>Add Debt</button>
+      </form>
+      <table class="grid">
+        <thead>
+          <tr>
+            <th>Debt</th><th>Starting</th><th>This Month Payment</th><th>Ending</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="debtBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 3) Income -->
+    <section class="panel">
+      <h2>Income</h2>
+      <form id="incForm" class="row">
+        <input id="incName" placeholder="Item (e.g., Paycheck 1)" required>
+        <input id="incPlanned" type="number" step="0.01" placeholder="Planned" value="0">
+        <input id="incActual" type="number" step="0.01" placeholder="Actual" value="0">
+        <input id="incSpouse" type="number" step="0.01" placeholder="Spouse Share" value="0">
+        <button>Add Income</button>
+      </form>
+      <table class="grid">
+        <thead>
+          <tr>
+            <th>Item</th><th>Planned</th><th>Actual</th><th>Spouse Share</th><th>Your Net</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="incBody"></tbody>
+        <tfoot>
+          <tr><th colspan="4" class="right">Total Income</th><th id="incTotal">$0</th><th></th></tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- 4) Expenses: Fixed -->
+    <section class="panel">
+      <h2>Expenses — Fixed</h2>
+      <form id="fixForm" class="row">
+        <input id="fixName" placeholder="Fixed bill (e.g., Rent)" required>
+        <input id="fixPlanned" type="number" step="0.01" placeholder="Planned" value="0">
+        <input id="fixActual" type="number" step="0.01" placeholder="Actual" value="0">
+        <button>Add Fixed</button>
+      </form>
+      <table class="grid">
+        <thead>
+          <tr>
+            <th>Item</th><th>Planned</th><th>Actual</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="fixBody"></tbody>
+        <tfoot>
+          <tr><th class="right">Total Fixed</th><th id="fixPlanTotal">$0</th><th id="fixActTotal">$0</th><th></th></tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- 4) Expenses: Variable -->
+    <section class="panel">
+      <h2>Expenses — Variable</h2>
+      <form id="varForm" class="row">
+        <input id="varName" placeholder="Variable (e.g., Groceries)" required>
+        <input id="varPlanned" type="number" step="0.01" placeholder="Planned" value="0">
+        <input id="varActual" type="number" step="0.01" placeholder="Actual" value="0">
+        <button>Add Variable</button>
+      </form>
+      <table class="grid">
+        <thead>
+          <tr>
+            <th>Item</th><th>Planned</th><th>Actual</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="varBody"></tbody>
+        <tfoot>
+          <tr><th class="right">Total Variable</th><th id="varPlanTotal">$0</th><th id="varActTotal">$0</th><th></th></tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- Summary roll-up table like the sheet -->
+    <section class="panel">
+      <h2>Summary</h2>
+      <table class="grid">
+        <tbody>
+          <tr><th>Total Income</th><td id="sumIncome">$0</td></tr>
+          <tr><th>Total Fixed</th><td id="sumFixed">$0</td></tr>
+          <tr><th>Total Variable</th><td id="sumVariable">$0</td></tr>
+          <tr><th>Total Debt Payments</th><td id="sumDebt">$0</td></tr>
+          <tr><th>Total Savings</th><td id="sumSavings">$0</td></tr>
+          <tr><th>Total Expenses</th><td id="sumExpenses">$0</td></tr>
+          <tr><th>Leftover</th><td id="sumLeftover">$0</td></tr>
+        </tbody>
+      </table>
+      <div class="row">
+        <button id="leftoverToEF">Move Leftover → Emergency Fund</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">All data is saved on this iPad only.</footer>
+
+  <script src="./script.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js'));
+    }
+  </script>
+</body>
+</html>

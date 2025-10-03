@@ -1,0 +1,85 @@
+/* ========= Base ========= */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: #f6f8fb;        /* light slate */
+  color: #0f172a;              /* slate-900 */
+  line-height: 1.5;
+}
+
+/* ========= App Frame ========= */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 14px 16px 10px;
+}
+h1 { margin: 0 0 6px 0; font-size: 22px; }
+
+.month-row {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+}
+.month-row button {
+  padding: 8px 10px; border: 1px solid #e5e7eb; border-radius: 6px;
+  background: #fff;
+}
+#monthLabel { font-weight: 600; }
+
+main { padding: 16px; display: grid; gap: 16px; }
+.foot { padding: 16px; text-align: center; color: #475569; font-size: 12px; }
+
+/* ========= Cards (Summary) ========= */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.card {
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px;
+}
+.label { color: #475569; font-size: 13px; }
+.big { font-size: 22px; font-weight: 700; margin-top: 6px; }
+
+/* ========= Panels ========= */
+.panel {
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px;
+}
+.panel h2 { margin: 0 0 10px 0; font-size: 18px; }
+
+/* inline forms */
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.row input, .row select {
+  padding: 10px; border: 1px solid #e5e7eb; border-radius: 6px; background: #fff;
+}
+.row button {
+  padding: 10px 14px; border: none; border-radius: 6px; color: #fff; background: #10b981; /* emerald */
+}
+.row button.secondary { background: #64748b; } /* slate */
+
+/* ========= Tables ========= */
+.grid { width: 100%; border-collapse: collapse; }
+.grid th, .grid td { border: 1px solid #e5e7eb; padding: 8px; vertical-align: middle; }
+.grid thead th { background: #f8fafc; font-weight: 600; }
+.grid tfoot th, .grid tfoot td { background: #fafafa; font-weight: 600; }
+.right { text-align: right; }
+
+.grid input[type="text"] { width: 180px; }
+.grid input[type="number"] { width: 110px; text-align: right; }
+
+.del {
+  background: #ef4444; color: #fff; border: none; padding: 6px 8px;
+  border-radius: 4px; cursor: pointer;
+}
+
+/* ========= Mobile tweaks ========= */
+@media (max-width: 840px) {
+  .cards { grid-template-columns: 1fr; }
+  .grid input[type="text"] { width: 140px; }
+  .grid input[type="number"] { width: 100px; }
+}
+
+@media (max-width: 520px) {
+  .month-row { gap: 6px; }
+  .row { gap: 6px; }
+  .grid th, .grid td { padding: 6px; }
+  .grid input[type="text"] { width: 120px; }
+  .grid input[type="number"] { width: 90px; }
+}
